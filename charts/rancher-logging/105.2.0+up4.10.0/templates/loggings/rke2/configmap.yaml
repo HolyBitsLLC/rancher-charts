@@ -21,6 +21,9 @@ data:
         Path              {{ .Values.systemdLogPath }}
         Systemd_Filter    _SYSTEMD_UNIT=rke2-server.service
         Systemd_Filter    _SYSTEMD_UNIT=rke2-agent.service
+        {{- with .Values.additionalLoggingSources.rke2.systemd.memBufLimit }}
+        Mem_Buf_Limit     {{ . }}
+        {{- end }}
         {{- if .Values.additionalLoggingSources.rke2.stripUnderscores }}
         Strip_Underscores On
         {{- end }}
@@ -29,6 +32,15 @@ data:
         Name              tail
         Tag               rke2
         Path              /var/lib/rancher/rke2/agent/logs/kubelet.log
+        {{- with .Values.additionalLoggingSources.rke2.kubeletLog.memBufLimit }}
+        Mem_Buf_Limit     {{ . }}
+        {{- end }}
+        {{- if ne .Values.additionalLoggingSources.rke2.kubeletLog.inotifyWatcher nil }}
+        Inotify_Watcher   {{ ternary "true" "false" .Values.additionalLoggingSources.rke2.kubeletLog.inotifyWatcher }}
+        {{- end }}
+        {{- if ne .Values.additionalLoggingSources.rke2.kubeletLog.refreshInterval nil }}
+        Refresh_Interval  {{ .Values.additionalLoggingSources.rke2.kubeletLog.refreshInterval }}
+        {{- end }}
 
     [FILTER]
         Name              parser
