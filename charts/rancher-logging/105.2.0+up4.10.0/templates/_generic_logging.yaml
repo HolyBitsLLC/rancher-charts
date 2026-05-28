@@ -20,6 +20,12 @@ spec:
     {{- with .Values.fluentd.bufferStorageVolume }}
     bufferStorageVolume: {{- toYaml . | nindent 6 }}
     {{- end }}
+    {{- if .Values.fluentd.compressConfigFile }}
+    compressConfigFile: {{ .Values.fluentd.compressConfigFile }}
+    {{- end }}
+    {{- with .Values.fluentd.configReloaderResources }}
+    configReloaderResources: {{- toYaml . | nindent 6 }}
+    {{- end }}
     disablePvc: {{ .Values.disablePvc }}
     {{- if .Values.fluentd.replicas }}
     scaling:
