@@ -442,6 +442,8 @@ nodeAgents:
 # Changing these affects every Logging CR installed.
 fluentd:
   bufferStorageVolume: {}
+  compressConfigFile: false
+  configReloaderResources: {}
   livenessProbe:
     tcpSocket:
       port: 24240
